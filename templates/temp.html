@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР3 — Прибуток сонячної електростанції</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Розрахунок прибутку від СЕС з прогнозуванням (Варіант 3)</h1>
+        </header>
+
+        <section class="form-section">
+            <form method="POST">
+                <div class="grid-inputs">
+                    <label>Pc (МВт) <input type="number" step="0.01" name="pc" value="5" required></label>
+                    <label>σ₁ початкова (МВт) <input type="number" step="0.01" name="sigma1" value="0.99" required></label>
+                    <label>σ₂ покращена (МВт) <input type="number" step="0.01" name="sigma2" value="0.25" required></label>
+                    <label>B (грн/кВт·год) <input type="number" step="0.01" name="b" value="7" required></label>
+                </div>
+                <button type="submit">Розрахувати прибуток</button>
+            </form>
+        </section>
+
+        {{if .In.Pc}}
+        <section class="results">
+            <h2>Результати</h2>
+            
+            <div class="output-card">
+                <h3>ДО вдосконалення (σ = {{.In.Sigma1}} МВт)</h3>
+                <ul class="result-list">
+                    <li><span>Частка без небалансів:</span> <strong>{{printf "%.1f" .Before.Delta}}%</strong></li>
+                    <li><span>Виробництво без штрафу:</span> <strong>{{printf "%.1f" .Before.WGood}} МВт·год</strong></li>
+                    <li><span>Прибуток без штрафу:</span> <strong>{{printf "%.0f" .Before.ProfitGood}} тис. грн</strong></li>
+                    <li><span>Штраф:</span> <strong>{{printf "%.0f" .Before.Penalty}} тис. грн</strong></li>
+                </ul>
+                <p class="highlight"><strong>Чистий прибуток: {{printf "%.0f" .Before.Net}} тис. грн</strong></p>
+            </div>
+
+            <div class="output-card">
+                <h3>ПІСЛЯ вдосконалення (σ = {{.In.Sigma2}} МВт)</h3>
+                <ul class="result-list">
+                    <li><span>Частка без небалансів:</span> <strong>{{printf "%.1f" .After.Delta}}%</strong></li>
+                    <li><span>Виробництво без штрафу:</span> <strong>{{printf "%.1f" .After.WGood}} МВт·год</strong></li>
+                    <li><span>Прибуток без штрафу:</span> <strong>{{printf "%.0f" .After.ProfitGood}} тис. грн</strong></li>
+                    <li><span>Штраф:</span> <strong>{{printf "%.0f" .After.Penalty}} тис. грн</strong></li>
+                </ul>
+                <p class="highlight"><strong>Чистий прибуток: {{printf "%.0f" .After.Net}} тис. грн</strong></p>
+            </div>
+
+            <p><em>Діапазон без штрафу: ±0.25 МВт (5%). Розрахунок через функцію Ерфа (нормальний розподіл).</em></p>
+        </section>
+        {{end}}
+    </div>
+</body>
+</html>
